@@ -1,0 +1,10 @@
+set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+file(GLOB SRCS src/*.cpp)
+foreach(SRC ${SRCS})
+  get_filename_component(TARGET ${SRC} NAME_WE)
+  add_executable(cpp14_${TARGET} ${SRC})
+  target_include_directories(cpp14_${TARGET} PRIVATE ${CMAKE_SOURCE_DIR}/common)
+  target_compile_options(cpp14_${TARGET} PRIVATE -Wall -Wextra)
+endforeach()
