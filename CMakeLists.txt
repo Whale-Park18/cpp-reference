@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.25)
 
-# cpp26/ requires a compiler with -std=gnu++26 support (GCC 14+).
-# Use g++-15 if available (see setup.sh), otherwise fall back to the default.
-find_program(GXX15 g++-15)
-if(GXX15)
-    set(CMAKE_CXX_COMPILER ${GXX15})
+# cpp26/ requires a compiler with broad -std=c++26 support (GCC 16+).
+# Use g++-16 if available (see scripts/install_gcc.sh), otherwise fall back to the default.
+find_program(GXX16 g++-16)
+if(GXX16)
+    set(CMAKE_CXX_COMPILER ${GXX16})
 endif()
 
 project(cpp-reference)
